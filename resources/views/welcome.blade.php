@@ -167,7 +167,11 @@
             <div class="hero-image">
                 <div class="profile-img">
                     <div class="profile-img-inner">
-                        <img src="{{ asset('images/profile.jpg') }}" alt="Foto Profil" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        @if($profile && $profile->foto)
+                            <img src="{{ asset($profile->foto) }}" alt="Foto Profil" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        @else
+                            👨‍💻
+                        @endif
                     </div>
                 </div>
             </div>
@@ -183,28 +187,28 @@
                     <div class="about-icon">🎓</div>
                     <div>
                         <h3>Pendidikan</h3>
-                        <p>D3 Teknik Informatika - PENS</p>
+                        <p>{{ $profile->pendidikan ?? 'D3 Teknik Informatika - PENS' }}</p>
                     </div>
                 </div>
                 <div class="about-item">
                     <div class="about-icon">📍</div>
                     <div>
                         <h3>Lokasi</h3>
-                        <p>Surabaya, Jawa Timur</p>
+                        <p>{{ $profile->lokasi ?? 'Surabaya, Jawa Timur' }}</p>
                     </div>
                 </div>
                 <div class="about-item">
                     <div class="about-icon">💡</div>
                     <div>
                         <h3>Minat</h3>
-                        <p>Web Development, Cloud Computing, Networking</p>
+                        <p>{{ $profile->minat ?? 'Web Development, Cloud Computing, Networking' }}</p>
                     </div>
                 </div>
                 <div class="about-item">
                     <div class="about-icon">🎮</div>
                     <div>
                         <h3>Hobi</h3>
-                        <p>Coding, Hiking, Gaming</p>
+                        <p>{{ $profile->hobi ?? 'Coding, Hiking, Gaming' }}</p>
                     </div>
                 </div>
             </div>
@@ -215,53 +219,31 @@
         <h2 class="section-title">Keahlian</h2>
         <p class="section-subtitle">Teknologi dan tools yang saya kuasai</p>
         <div class="skills-grid">
-            <div class="skill-card">
-                <div class="skill-header">
-                    <div class="skill-icon blue">💻</div>
-                    <h3>Frontend Development</h3>
+            @forelse($profile->skills ?? [] as $skill)
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon {{ $skill->warna }}">{{ $skill->icon }}</div>
+                        <h3>{{ $skill->kategori }}</h3>
+                    </div>
+                    <div class="skill-tags">
+                        @foreach($skill->items as $item)
+                            <span class="skill-tag">{{ $item }}</span>
+                        @endforeach
+                    </div>
                 </div>
-                <div class="skill-tags">
-                    <span class="skill-tag">HTML5</span>
-                    <span class="skill-tag">CSS3</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">Vue.js</span>
+            @empty
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-icon green">⚙️</div>
+                        <h3>Backend Development</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">MySQL</span>
+                    </div>
                 </div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-header">
-                    <div class="skill-icon green">⚙️</div>
-                    <h3>Backend Development</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag">PHP</span>
-                    <span class="skill-tag">Laravel</span>
-                    <span class="skill-tag">GoLang</span>
-                    <span class="skill-tag">MySQL</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-header">
-                    <div class="skill-icon purple">📱</div>
-                    <h3>Mobile Development</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag">Flutter</span>
-                    <span class="skill-tag">Dart</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-header">
-                    <div class="skill-icon orange">🛠️</div>
-                    <h3>Tools</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">GitHub</span>
-                    <span class="skill-tag">VS Code</span>
-                    <span class="skill-tag">Docker</span>
-                </div>
-            </div>
+            @endforelse
         </div>
     </section>
 
@@ -269,30 +251,22 @@
         <h2 class="section-title">Proyek</h2>
         <p class="section-subtitle">Beberapa proyek yang telah saya kerjakan</p>
         <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-image" style="background: linear-gradient(135deg, #2563eb, #7c3aed);">🛒</div>
-                <div class="project-content">
-                    <h3>E-Commerce Website</h3>
-                    <p>Platform jual beli online dengan fitur keranjang belanja, manajemen produk, dan sistem pembayaran terintegrasi.</p>
-                    <div class="project-tech">
-                        <span>Laravel</span>
-                        <span>MySQL</span>
-                        <span>Tailwind</span>
+            @forelse($profile->projects ?? [] as $project)
+                <div class="project-card">
+                    <div class="project-image" style="background: {{ $project->gradient }};">{{ $project->icon }}</div>
+                    <div class="project-content">
+                        <h3>{{ $project->nama }}</h3>
+                        <p>{{ $project->deskripsi }}</p>
+                        <div class="project-tech">
+                            @foreach($project->teknologi as $tech)
+                                <span>{{ $tech }}</span>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image" style="background: linear-gradient(135deg, #10b981, #059669);">🏘️</div>
-                <div class="project-content">
-                    <h3>Website Desa Kemendung</h3>
-                    <p>Website profil Desa Kemendung, Lamongan dengan informasi desa, layanan administrasi, dan berita terkini.</p>
-                    <div class="project-tech">
-                        <span>PHP</span>
-                        <span>Bootstrap</span>
-                        <span>MySQL</span>
-                    </div>
-                </div>
-            </div>
+            @empty
+                <p style="text-align: center; color: #64748b;">Belum ada proyek.</p>
+            @endforelse
         </div>
     </section>
 
@@ -302,16 +276,22 @@
         <div class="card contact-card">
             <p style="color: #64748b;">Saya selalu terbuka untuk peluang baru dan kolaborasi menarik.</p>
             <div class="contact-links">
-                <a href="mailto:gavindwiaurora@it.student.pens.ac.id" class="contact-link">📧 Email</a>
-                <a href="https://github.com/GapsMyers" target="_blank" class="contact-link">💻 GitHub</a>
-                <a href="https://www.linkedin.com/in/gavin-dwi-aurora-putra-8a564736a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="contact-link">💼 LinkedIn</a>
-                <a href="https://www.instagram.com/gaps.js?igsh=MWJxcXB4YWcwcTJvcw==" target="_blank" class="contact-link">📷 Instagram</a>
+                <a href="mailto:{{ $profile->email ?? 'email@example.com' }}" class="contact-link">📧 Email</a>
+                @if($profile && $profile->github)
+                    <a href="{{ $profile->github }}" target="_blank" class="contact-link">💻 GitHub</a>
+                @endif
+                @if($profile && $profile->linkedin)
+                    <a href="{{ $profile->linkedin }}" target="_blank" class="contact-link">💼 LinkedIn</a>
+                @endif
+                @if($profile && $profile->instagram)
+                    <a href="{{ $profile->instagram }}" target="_blank" class="contact-link">📷 Instagram</a>
+                @endif
             </div>
         </div>
     </section>
 
     <footer class="footer">
-        <p>© 2026 - Mahasiswa Teknik Informatika PENS. Built with Laravel.</p>
+        <p>© {{ date('Y') }} - {{ $profile->nama ?? 'Mahasiswa Teknik Informatika PENS' }}. Built with Laravel.</p>
     </footer>
 
     <script>
